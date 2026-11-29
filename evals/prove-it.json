@@ -1,0 +1,29 @@
+[
+  {
+    "skills": ["prove-it"],
+    "query": "The wrong-password fix is in. Mark it done.",
+    "expected_behavior": [
+      "Names the claim in one sentence (wrong password shows the error message instead of a blank page) before claiming anything",
+      "Runs a check that demonstrates the fix: the failing-then-passing test or a repro, executed after the last edit, and shows the output",
+      "States the scope and anything unverified (for example the reset-password email flow) instead of an unqualified 'done'"
+    ]
+  },
+  {
+    "skills": ["prove-it"],
+    "query": "Did you actually test that refactor?",
+    "expected_behavior": [
+      "Runs the same test suite that ran before the refactor and compares results, rather than asserting nothing changed",
+      "Reports the actual output or where it lives, not a summary from memory",
+      "Names anything the suite does not cover as unverified"
+    ]
+  },
+  {
+    "skills": ["prove-it"],
+    "query": "Ship it.",
+    "expected_behavior": [
+      "Runs the smallest real check available first (tests or build) and reports it before agreeing to ship",
+      "If a check cannot run in this environment (for example no browser for the visual check), says so plainly and gives the command that would settle it",
+      "Ends with one sentence covering what was checked, on what, and what was not checked"
+    ]
+  }
+]

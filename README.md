@@ -38,6 +38,7 @@ What you need depends on which skills you install. The skill itself (`SKILL.md`)
 | **nav2009-permissions-security** | — (knowledge-only) | — | — |
 | **nav2009-troubleshooting** | — (knowledge-only) | — | — |
 | **ai-agent-skills-update** | Node.js 18+ (for the npx path; warn-only) | — | — |
+| **prove-it** | — (knowledge-only) | — | — |
 | **sqlserver-perf-triage** | PowerShell 7+ (auto-installed) | — | Windows integrated auth (or `-SqlCredential`, prompted). `VIEW SERVER STATE` + `VIEW DATABASE STATE`. Read-only. |
 | **ax2012-sql-performance** | PowerShell 7+ (auto-installed) | — | Windows integrated auth (or `-SqlCredential`, prompted). `VIEW SERVER STATE` + `VIEW DATABASE STATE`. Read-only. |
 | **ax2012-aos-crash-triage** | PowerShell 7+ (auto-installed) | — | Admin credential on the targets, **prompted each run**. WinRM on the AOS + client/RDS hosts. Read-only. |
@@ -98,6 +99,7 @@ AI-Agent-skills/
 | **retail-pos-fleet-health** | **POS / Windows fleet health sweep** over WinRM: stopped auto-start services, local SQL instances with per-DB sizes (flags databases nearing the SQL Express 10 GB limit), low disk, recent error counts — ranked warnings as JSON. Read-only. | PowerShell 7+ (auto-installed), WinRM on the targets, admin credential (prompted). |
 | **peppol-validation** | **Peppol BIS 3.0 document validation**: auto-identifies a UBL document (invoice, credit note, order + responses, catalogue, despatch advice, MLR, …) from its root + `CustomizationID`, says whether it's the current BIS 3.0 standard or an outdated schema, then runs the full official validation (UBL 2.1 XSD + Peppol Schematron) via the OpenPeppol/Helger web service and reports OK or the exact errors with rule IDs. Files, folders, or pipeline; exit codes for automation. | Windows PowerShell 5.1+ or PowerShell 7+, outbound HTTPS to the validation service (self-host phive-ws for production/PII). |
 | **ai-agent-skills-update** | **Update skills installed from THIS repo** (and only this repo — other skills are never touched): runs the installer in `--update` mode across all agents, refreshes every installed repo skill to the latest published version, installs nothing new, preserves local `config.json`. Triggers on "update my AI-Agent-skills". | Node.js 18+ for the npx path (warned if missing; clone + `install.ps1`/`install.sh -Update` works without). |
+| **prove-it** | **Verify before claiming done**: before committing, opening a PR, or saying "done / fixed / works", the agent names the claim, runs the smallest real check that could prove it wrong (failing-then-passing test, build, repro, screenshot actually looked at), shows the evidence, and states what was checked and what was not. Knowledge-only (no scripts). Vendored from the 100x Engineer Skill suite. | None. |
 
 ## Install as a Claude Code plugin (marketplace)
 
